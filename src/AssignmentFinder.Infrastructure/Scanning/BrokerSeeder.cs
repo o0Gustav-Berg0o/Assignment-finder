@@ -54,6 +54,22 @@ public class BrokerSeeder(AppDbContext db)
             ConnectorKey = TedProcurementConnector.ConnectorKey,
             SelectorConfigJson = null,
         },
+        new Broker
+        {
+            Name = "e-Avrop",
+            WebsiteUrl = "https://www.e-avrop.com/",
+            AssignmentPortalUrl = "https://www.e-avrop.com/e-Upphandling/Default.aspx",
+            ConnectorKey = EAvropConnector.ConnectorKey,
+            LoginUrl = "https://www.e-avrop.com/Login.aspx",
+            SelectorConfigJson = JsonSerializer.Serialize(new CssSelectorConfig
+            {
+                ItemSelector = "table#mainContent_tenderGridView tr.rowline",
+                TitleSelector = "td:nth-child(1) a",
+                LinkSelector = "td:nth-child(1) a",
+                DescriptionSelector = "td:nth-child(3)",
+                SkillsSelector = "td:nth-child(4)",
+            }),
+        },
     ];
 
     public async Task SeedAsync()
